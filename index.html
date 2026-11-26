@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Save Your Game: get your character data out before the servers shut down</title>
+  <meta name="description" content="Your online game is shutting down. Write a free request that makes the company send you your account and character data, under UK, EU or California privacy law. Plus a countdown of games going offline.">
+  <meta property="og:title" content="Save Your Game">
+  <meta property="og:description" content="Your online game is shutting down. Get your character and account data out before the servers go. Free, no sign-in.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lifeboatlabs.github.io/save-your-game/">
+  <meta property="og:image" content="https://lifeboatlabs.github.io/save-your-game/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Save Your Game: your game is shutting down. Save your character first.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Lifeboat_labs">
+  <link rel="canonical" href="https://lifeboatlabs.github.io/save-your-game/">
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="core.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <svg class="disk" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path class="disk-body" d="M1 1h12l2 2v12H1z"/><path class="disk-shutter" d="M4 1h7v5H4z"/><path class="disk-body" d="M8 2h2v3H8z"/><path class="disk-label" d="M3 8h10v6H3z"/><path class="disk-line" d="M4 10h8v1H4zM4 12h6v1H4z"/></svg>
+        <span>Save Your Game</span>
+      </a>
+      <nav class="header-links" aria-label="Page">
+        <a href="#games">Games closing</a>
+        <a href="#write">Write your request</a>
+        <a href="https://github.com/LifeboatLabs/save-your-game">Source code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>Your game is shutting down.</span> <span>Save your character first.</span></h1>
+        <p class="lede">When an online game&rsquo;s servers go, your characters, items and progress usually go with them. Privacy law in the UK, the EU and California lets you ask the company for a copy of it all. This page writes the request for you, free.</p>
+        <div class="hero-actions">
+          <a class="btn btn-save" href="#write">Write my request</a>
+          <a class="btn btn-ghost" href="#games">See which games are closing</a>
+        </div>
+        <p class="fine-print">From Lifeboat Labs. No sign-in and no tracking: what you type never leaves this page.</p>
+      </div>
+      <aside class="next-slot slot" aria-labelledby="next-title" id="next-slot" hidden>
+        <p class="slot-kicker" id="next-title">Next to go offline</p>
+        <p class="slot-name" id="next-name"></p>
+        <p class="slot-days" id="next-days"></p>
+        <div class="bar" id="next-bar" aria-hidden="true"></div>
+        <p class="slot-date" id="next-date"></p>
+      </aside>
+    </section>
+
+    <section id="games" class="block wrap" aria-labelledby="games-title" tabindex="-1">
+      <h2 id="games-title">Games going offline</h2>
+      <p class="section-intro">Dates come from each company&rsquo;s own announcement, linked under each game. Checked on 26&nbsp;November&nbsp;2026. Is a game missing? <a href="https://github.com/LifeboatLabs/save-your-game/issues/new?title=Add%20a%20game%3A%20&amp;body=Game%3A%0AShutdown%20date%3A%0ALink%20to%20the%20official%20announcement%3A">Tell us</a> with a link to the official announcement.</p>
+      <noscript><p class="notice">The list and the request writer need JavaScript turned on.</p></noscript>
+      <ol class="slots" id="game-list"></ol>
+      <div id="gone" hidden>
+        <h3 class="gone-title">Already offline</h3>
+        <p class="section-intro">If the company still holds your data, you can still ask for it.</p>
+        <ol class="slots" id="gone-list"></ol>
+      </div>
+    </section>
+
+    <section id="write" class="block wrap" aria-labelledby="write-title" tabindex="-1">
+      <h2 id="write-title">Write your request</h2>
+      <p class="section-intro">Answer three questions and your letter writes itself as you type. It&rsquo;s built here in your browser: nothing you type is sent anywhere until you send the letter yourself.</p>
+
+      <div class="writer">
+        <form id="writer-form" class="writer-form" novalidate>
+          <fieldset class="field-group">
+            <legend>1. Which game?</legend>
+            <label class="label" for="f-game">Game</label>
+            <select id="f-game" name="game"></select>
+            <div id="other-game" hidden>
+              <label class="label" for="f-other">Name of the game</label>
+              <input id="f-other" name="otherGame" type="text" autocomplete="off" maxlength="80">
+              <p class="hint">Then find the company&rsquo;s privacy policy: it&rsquo;s usually linked at the bottom of the game&rsquo;s website or in the game&rsquo;s settings. Look for &ldquo;data request&rdquo;, &ldquo;privacy request&rdquo; or an email address with &ldquo;privacy&rdquo; or &ldquo;dpo&rdquo; in it.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>2. Where do you live?</legend>
+            <p class="hint">This picks the law your letter uses.</p>
+            <label class="choice"><input type="radio" name="region" value="uk" checked> <span>United Kingdom</span></label>
+            <label class="choice"><input type="radio" name="region" value="eu"> <span>European Union, Iceland, Liechtenstein or Norway</span></label>
+            <label class="choice"><input type="radio" name="region" value="ca"> <span>California</span></label>
+            <label class="choice"><input type="radio" name="region" value="other"> <span>Somewhere else</span></label>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>3. Your account</legend>
+            <p class="hint">So the company can find your data. Use the details on your game account.</p>
+            <label class="label" for="f-email">Email address on your game account</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120">
+            <label class="label" for="f-ids">Username, gamertag or player ID</label>
+            <input id="f-ids" name="ids" type="text" autocomplete="username" maxlength="160">
+            <label class="label" for="f-chars">Character names <span class="optional">(optional)</span></label>
+            <input id="f-chars" name="characters" type="text" autocomplete="off" maxlength="200">
+            <label class="label" for="f-platform">Platform <span class="optional">(optional)</span></label>
+            <input id="f-platform" name="platform" type="text" autocomplete="off" maxlength="80" placeholder="For example: Steam, PlayStation, Xbox">
+            <label class="label" for="f-name">Your name <span class="optional">(optional)</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80">
+          </fieldset>
+        </form>
+
+        <div class="letter-panel slot" aria-labelledby="letter-title">
+          <h3 id="letter-title">Your letter</h3>
+          <p class="letter-subject"><span class="label-inline">Subject:</span> <span id="letter-subject"></span></p>
+          <pre class="letter" id="letter" tabindex="0" aria-live="polite"></pre>
+          <div class="letter-actions">
+            <button class="btn btn-save" type="button" id="copy-letter">Copy the letter</button>
+            <a class="btn btn-ghost" id="mail-letter" href="#write" hidden>Open it in my email app</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <textarea id="copy-fallback" class="copy-fallback" readonly hidden aria-label="Your letter, ready to copy"></textarea>
+
+          <div class="send" id="send">
+            <h4>Where to send it</h4>
+            <ul class="routes" id="routes"></ul>
+            <p class="send-after" id="send-after"></p>
+            <p class="sources" id="company-sources"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="before" class="block wrap" aria-labelledby="before-title">
+      <h2 id="before-title">Before the servers go</h2>
+      <ul class="checklist">
+        <li><strong>Ask for your data.</strong> The sooner you ask, the more time the company has to answer before the game goes.</li>
+        <li><strong>Take your own record.</strong> Screenshot your characters, inventory, stats and achievements, and record a last video of your favourite places.</li>
+        <li><strong>Keep your people.</strong> Swap contacts with friends and your guild or clan, for example on Discord, before the in-game friends list disappears.</li>
+        <li><strong>Don&rsquo;t buy more in-game currency.</strong> It&rsquo;s usually not refunded. Amazon and Bandai Namco have both said theirs won&rsquo;t be, for New World and SYNDUALITY.</li>
+        <li><strong>Look for an offline version.</strong> Some companies release one. SYNDUALITY Echo of Ada is getting one that keeps your save data.</li>
+        <li><strong>Back the campaign.</strong> <a href="https://www.stopkillinggames.com/">Stop Killing Games</a> is pushing for laws so games you&rsquo;ve paid for keep working when the servers go.</li>
+      </ul>
+    </section>
+
+    <section id="questions" class="block wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Is this allowed?</summary>
+        <p>Yes. Asking a company for a copy of your personal data is a legal right in the UK and the EU (the right of access and the right to data portability) and in California (the right to know). You don&rsquo;t need a lawyer and you don&rsquo;t have to give a reason. In most cases it&rsquo;s free.</p>
+        <p class="source">Sources: <a href="https://ico.org.uk/for-the-public/your-right-to-data-portability/">ICO: Your right to data portability</a>, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR, Articles 12, 15 and 20</a>, <a href="https://oag.ca.gov/privacy/ccpa">California Attorney General: CCPA</a></p>
+      </details>
+      <details>
+        <summary>Will I get my character back?</summary>
+        <p>You&rsquo;ll get a copy of your data, not a playable game. But it&rsquo;s a record of everything you built, and if the game ever comes back, as an offline version or something else, it could help.</p>
+        <p>Companies differ in what they send. The letter asks for your characters, items and progress in a format other programs can read, because the UK and EU right to data portability can cover data gathered from your use of a service, not just what you typed in.</p>
+      </details>
+      <details>
+        <summary>How long do they have to reply?</summary>
+        <p>In the UK and the EU, one month. They can take up to two more months if the request is complex, but they must tell you within the first month. In California, 45 calendar days, which they can extend by another 45 if they tell you.</p>
+        <p class="source">Sources: <a href="https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/your-data-protection-rights/">ICO: Your data protection rights</a>, <a href="https://oag.ca.gov/privacy/ccpa">California Attorney General: CCPA</a></p>
+      </details>
+      <details>
+        <summary>What if they don&rsquo;t answer?</summary>
+        <p>First send a reminder that quotes your original request and its date. If you still get nothing, in the UK complain to the <a href="https://ico.org.uk/make-a-complaint/data-protection-complaints/">Information Commissioner&rsquo;s Office</a>. In the EU, complain to <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">your country&rsquo;s data protection authority</a>. In California, complain to the <a href="https://cppa.ca.gov/">California Privacy Protection Agency</a>.</p>
+      </details>
+      <details>
+        <summary>The game has already shut down. Can I still ask?</summary>
+        <p>Yes. The right applies for as long as the company holds your data, so it&rsquo;s worth asking even after the servers have gone. The letter says so for games that are already offline.</p>
+      </details>
+      <details>
+        <summary>What does this page know about me?</summary>
+        <p>Nothing. It has no server, no sign-in, no cookies and no analytics, and its security settings stop it sending anything anywhere. The letter is built in your browser. The only time your details leave is when you send the letter yourself.</p>
+      </details>
+      <details>
+        <summary>Is this legal advice?</summary>
+        <p>No. It&rsquo;s a free tool that writes a standard request for you. We&rsquo;re not lawyers. For advice on your own situation, the ICO and your local data protection authority can help.</p>
+      </details>
+    </section>
+
+    <section class="block wrap about" aria-labelledby="about-title">
+      <h2 id="about-title">Who made this</h2>
+      <p>Save Your Game is made by <a href="https://lifeboatlabs.github.io/">Lifeboat Labs</a>: free, open-source tools for when something you rely on shuts down. It was built with help from Claude, an AI made by Anthropic, and every date and contact was checked against the company&rsquo;s own pages, linked above.</p>
+      <p>Follow us on <a href="https://x.com/Lifeboat_labs">X</a> or <a href="https://www.reddit.com/user/Natural_Ad5072/">Reddit</a> to hear when games are added.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links">
+        <a href="https://lifeboatlabs.github.io/">Lifeboat Labs</a>
+        <a href="https://github.com/LifeboatLabs/save-your-game">Source code</a>
+        <a href="https://lifeboatlabs.github.io/tip/">Leave a tip</a>
+        <a href="https://x.com/Lifeboat_labs">Follow us on X</a>
+      </p>
+      <p>Not affiliated with any game company. Game names are trademarks of their owners. Not legal advice.</p>
+    </div>
+  </footer>
+</body>
+</html>
