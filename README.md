@@ -6,6 +6,8 @@ When an online game's servers go, your characters, items and progress usually go
 
 **Use it here: https://lifeboatlabs.github.io/save-your-game/**
 
+![The page in action: the countdown of games going offline, then a request letter for New World filling in as you type](.github/demo.gif)
+
 ## What it does
 
 - **A countdown of games going offline**, soonest first, each with what you lose, what keeps working, and a link to the company's own announcement.
