@@ -9,6 +9,8 @@ https://lifeboatlabs.github.io/save-your-game/ (GitHub Pages, `main` branch). Pa
 ## Files
 - `index.html`: the page. Its CSP has `connect-src 'none'`: the page never talks to anything. Keep it that way (a browser test checks).
 - `core.js`: the data (games, companies, routes, laws) and the letter. No browser APIs, so the unit tests load it in Node.
+- `.github/ISSUE_TEMPLATE/data-format.yml`: people tell us what a company's data reply looked like (kinds of files and
+  field names, never values or anything personal), for restoration projects. Collect them in a FORMATS.md as they come in.
 - `app.js`: renders the list, the countdown and the writer. `styles.css`: a game save screen, deep indigo with
   pixel frames drawn with box-shadow (so focus rings aren't clipped) and a health bar for time left.
   Pixelify Sans is for headings and buttons only (its 5/S and B/G look alike, and its fi/fl ligatures are broken,

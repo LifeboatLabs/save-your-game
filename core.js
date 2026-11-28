@@ -7,7 +7,7 @@
   'use strict';
   var core = {};
 
-  core.VERSION = '1';
+  core.VERSION = '2';
   core.CHECKED = '2026-11-26';
 
   // How to ask each company for your data. `regions` limits a route to where the player lives.
@@ -229,7 +229,7 @@
     lines.push('- my character(s), including level, stats, skills, inventory, items, in-game currency and progress');
     lines.push('- my achievements, match history and purchase history');
     lines.push('- any other data linked to my account', '');
-    lines.push(formatAsk, '');
+    lines.push(formatAsk + ' If any of it uses codes or IDs, for example for items, please explain what they mean.', '');
     lines.push('To help you find my data:');
     lines.push('- Email address on my account: ' + (email || '[your account email]'));
     lines.push('- Username or player ID: ' + (ids || '[your username or player ID]'));

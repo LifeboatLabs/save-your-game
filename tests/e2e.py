@@ -107,6 +107,11 @@ try:
         letter = page.inner_text('#letter')
         check('B the letter fills in as you type', 'thane@example.com' in letter and 'ThaneOfCawdor' in letter)
         check('B the UK letter is a subject access request', 'Article 15 of the UK GDPR' in letter and page.inner_text('#letter-subject') == 'Subject access request: my New World: Aeternum data')
+        check('B the letter asks them to explain their codes', 'please explain what they mean' in letter)
+        after = page.inner_text('#after')
+        form = page.get_attribute('#after a[href*="data-format.yml"]', 'href') or ''
+        check('B "When your data arrives" says how to help restoration without sharing anything personal',
+              'Help bring games back' in after and 'with every value taken out' in after and form.startswith('https://github.com/LifeboatLabs/save-your-game/issues/new'), form)
         mail = page.get_attribute('#mail-letter', 'href') or ''
         check('B the email button is addressed to Amazon Games', mail.startswith('mailto:games-privacy@amazon.com?subject=Subject%20access%20request') and page.is_visible('#mail-letter'), mail[:80])
         routes = page.inner_text('#routes')

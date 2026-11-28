@@ -17,9 +17,10 @@ When an online game's servers go, your characters, items and progress usually go
   - **California:** a request to know under the California Consumer Privacy Act (CCPA).
   - **Anywhere else:** a polite request under whatever law applies and the company's own privacy policy.
 
-  The letter asks for your account, characters, items, currency, progress, achievements and purchases, in a machine-readable format such as JSON or CSV. It also asks the company to keep your data until it has answered.
+  The letter asks for your account, characters, items, currency, progress, achievements and purchases, in a machine-readable format such as JSON or CSV, with any codes explained. It also asks the company to keep your data until it has answered.
 - **Where to send it**, for each listed game: the company's own data request form or privacy email, with a one-click email button.
 - **A "before the servers go" checklist**, and answers to the obvious questions (is this allowed, how long do they have, what if they don't reply).
+- **What to do when your data arrives:** check it, keep it safe, and help people restoring games by [telling us what it looked like](https://github.com/LifeboatLabs/save-your-game/issues/new?template=data-format.yml): the kinds of files and the names of the fields, never the data itself.
 - **A link for each game**, such as `?game=new-world`, to share in that game's community.
 
 ## Games on the list

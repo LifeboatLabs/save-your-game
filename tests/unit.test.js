@@ -88,6 +88,7 @@ test('UK letter: Articles 15 and 20 of the UK GDPR, one month, the shutdown date
   assert.ok(l.body.includes('Article 15 of the UK GDPR'));
   assert.ok(l.body.includes('data portability (Article 20)'));
   assert.ok(l.body.includes('machine-readable format'));
+  assert.ok(l.body.includes('please explain what they mean'));
   assert.ok(l.body.includes('New World: Aeternum is due to go offline on 31 January 2027.'));
   assert.ok(l.body.includes('kept until you have dealt with this request'));
   assert.ok(l.body.includes('within one month'));

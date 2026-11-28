@@ -1,0 +1,58 @@
+name: What my data looked like
+description: Tell people restoring games how a company sent your game data. Never include anything about you.
+title: "Data format: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. People restoring a game need to know how its company stored characters and items, and this is how they find out.
+
+        **Please don't include anything about you:** no email addresses, usernames, player IDs, IP addresses, payment details, or any of the values in your data. We only need its shape: the kinds of files and the names of the fields.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: "For example: New World: Aeternum"
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company that sent it
+  - type: input
+    id: dates
+    attributes:
+      label: When you asked, and when it arrived
+      placeholder: "For example: asked 1 December 2026, arrived 20 December 2026"
+  - type: dropdown
+    id: how
+    attributes:
+      label: How it arrived
+      options:
+        - A download link
+        - An email attachment
+        - In the post
+        - Something else
+  - type: textarea
+    id: files
+    attributes:
+      label: The files
+      description: The kind of each file (JSON, CSV, PDF, text...) and roughly what it covers. If a file name has your name or ID in it, leave that part out.
+  - type: textarea
+    id: fields
+    attributes:
+      label: The names of the fields
+      description: The field or column names, with every value taken out. For example, CharacterName, Level, ItemId, Quantity.
+      render: text
+  - type: textarea
+    id: missing
+    attributes:
+      label: Anything missing or unclear?
+      description: Did they leave out your characters, items or progress? Did they explain their codes?
+  - type: checkboxes
+    id: nothing-personal
+    attributes:
+      label: Before you post
+      options:
+        - label: I've taken out everything about me (email addresses, usernames, IDs, IP addresses and the values themselves).
+          required: true
