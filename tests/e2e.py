@@ -108,6 +108,9 @@ try:
         check('B the letter fills in as you type', 'thane@example.com' in letter and 'ThaneOfCawdor' in letter)
         check('B the UK letter is a subject access request', 'Article 15 of the UK GDPR' in letter and page.inner_text('#letter-subject') == 'Subject access request: my New World: Aeternum data')
         check('B the letter asks them to explain their codes', 'please explain what they mean' in letter)
+        check('B the questions say why your character counts as personal data, with sources',
+              page.locator('summary', has_text='Is my character really personal data?').count() == 1
+              and page.locator('#questions a[href*="curia.europa.eu"]').count() == 1)
         after = page.inner_text('#after')
         form = page.get_attribute('#after a[href*="data-format.yml"]', 'href') or ''
         check('B "When your data arrives" says how to help restoration without sharing anything personal',
