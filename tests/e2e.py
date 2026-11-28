@@ -111,6 +111,9 @@ try:
         check('B the questions say why your character counts as personal data, with sources',
               page.locator('summary', has_text='Is my character really personal data?').count() == 1
               and page.locator('#questions a[href*="curia.europa.eu"]').count() == 1)
+        faq = page.text_content('#questions') or ''
+        check('B the questions are honest that the character data might not come',
+              'not for certain' in faq and 'isn\u2019t certain' in faq and 'It\u2019s still worth asking' in faq)
         after = page.inner_text('#after')
         form = page.get_attribute('#after a[href*="data-format.yml"]', 'href') or ''
         check('B "When your data arrives" says how to help restoration without sharing anything personal',

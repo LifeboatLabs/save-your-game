@@ -2,7 +2,7 @@
 
 **Your online game is shutting down. Save your character first.**
 
-When an online game's servers go, your characters, items and progress usually go with them. Privacy law in the UK, the EU and California lets you ask the company for a copy of everything it holds about you. Save Your Game writes that request for you, tells you where to send it, and counts down the games that are going offline.
+When an online game's servers go, your characters, items and progress usually go with them. Privacy law in the UK, the EU and California lets you ask the company for a copy of everything it holds about you. Save Your Game writes that request for you, tells you where to send it, and counts down the games that are going offline. Not every company will include your characters and items, but it's worth asking.
 
 **Use it here: https://lifeboatlabs.github.io/save-your-game/**
 
